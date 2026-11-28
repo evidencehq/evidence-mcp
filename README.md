@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="Evidence" width="96" align="right">
 
-Your team's data catalog and SQL for work: the tables your organization connects or registers (BigQuery, Postgres, Athena, files), private to it, plus a shared catalog of official public and licensed data on companies, health, education, the economy, jobs, public spending, elections and population, deepest for Brazil, with the United States, other countries and world datasets. Join plans and cost-guarded SQL.
+Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, public spending, elections and population, from Brazil, the United States and world sources. Every answer comes from the full table and names its source. Cost-guarded SQL, CSV and Parquet downloads.
 
 **Server URL:** `https://mcp.evidence.so/mcp` (Streamable HTTP). Sign in with Google (OAuth) or an
 Evidence API key; searching and reading the catalog needs no paid plan.
@@ -27,13 +27,13 @@ Full setup for each client: [evidence.so/setup.md](https://evidence.so/setup.md)
 
 ## What it does
 
-- Search a catalog of Brazilian datasets, companies included
+- Search official data on companies, health, jobs, the economy and more
 - Explain tables, columns, units and codes
 - Plan joins between tables
 - Estimate and run read-only SQL queries
 - Download results as CSV or Parquet
 
-Try: "What was the infant mortality rate in each Brazilian state capital in 2022?" · "Which datasets have dengue cases by municipality, and since when?" · "What is the median household income in each county of Ohio?"
+Try: "List every dental clinic in Campinas with its phone and tax ID" · "How many formal jobs did each municipality in Santa Catarina add in 2024?" · "What is the median household income in each county of Ohio?"
 
 ## Files
 
@@ -46,6 +46,6 @@ Try: "What was the infant mortality rate in each Brazilian state capital in 2022
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extensions |
 | `glama.json` | Glama |
 
-Version 1.1.1. These files are generated from Evidence's main repository on each release; open an issue here for listing problems.
+Version 1.1.2. These files are generated from Evidence's main repository on each release; open an issue here for listing problems.
 
 Licensed under the Apache License 2.0 (the files in this repository; the Evidence service has its own [terms](https://evidence.so/terms)).

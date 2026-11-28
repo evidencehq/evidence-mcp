@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "so.evidence/mcp",
   "title": "Evidence",
-  "description": "Your team's data catalog and SQL, with official public and licensed data built in.",
-  "version": "1.1.1",
+  "description": "Bring the world's data to your business: official data on companies, health, jobs and economy.",
+  "version": "1.1.2",
   "websiteUrl": "https://evidence.so",
   "repository": {
     "url": "https://github.com/evidencehq/evidence-mcp",

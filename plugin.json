@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "evidence",
-  "version": "1.1.1",
-  "description": "Your team's data catalog and SQL for work: the tables your organization connects or registers (BigQuery, Postgres, Athena, files), private to it, plus a shared catalog of official public and licensed data on companies, health, education, the economy, jobs, public spending, elections and population, deepest for Brazil, with the United States, other countries and world datasets. Join plans and cost-guarded SQL.",
+  "version": "1.1.2",
+  "description": "Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, public spending, elections and population, from Brazil, the United States and world sources. Every answer comes from the full table and names its source. Cost-guarded SQL, CSV and Parquet downloads.",
   "author": {
     "name": "Evidence",
     "url": "https://evidence.so"
@@ -10,25 +10,25 @@
   "homepage": "https://evidence.so",
   "keywords": [
     "data",
-    "brazil",
+    "public data",
+    "open data",
     "companies",
-    "cnpj",
     "statistics",
+    "economy",
     "sql",
-    "ibge",
-    "datasus",
+    "brazil",
     "research"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Evidence",
-        "shortDescription": "Team data and public data",
-        "longDescription": "Evidence gives ChatGPT a data catalog and query service for work. Your organization can connect or register its own tables (BigQuery, Postgres, Athena, files and spreadsheets), read with its own access and private to it. Alongside them is a curated shared catalog of official public and licensed data, deepest for Brazil: companies (the Receita Federal CNPJ registry of every company and establishment, sanctioned companies, federal debtors), health (the CNES registry of health establishments and professionals; DATASUS births, deaths, hospital admissions and notifiable diseases), education (INEP school census, IDEB, ENEM), the economy (IBGE GDP and prices, Banco Central, IPEA), jobs (RAIS, CAGED), public spending, elections (TSE) and the tables published by Base dos Dados. Beyond Brazil it holds the United States (Census ACS by county and place, building permits, public schools, colleges), other countries (German elections by municipality, Chile's 2024 census, crime in Mexico and New South Wales, French weather series) and world datasets (UN population estimates and projections, bilateral trade between all countries since 1962, OECD public finance, COVID-19, weather stations).\n\nAsk a question in plain language and ChatGPT can:\n- find the tables that answer it, in Portuguese or English;\n- read what each table means: what one row is, every column's unit and how it aggregates, codes and their labels, coverage, freshness and known caveats;\n- plan how to combine tables (for example establishments by economic activity with municipal GDP, through the IBGE municipality code);\n- estimate a query's cost, run one read-only SQL query at the source, and return a preview with CSV and Parquet downloads.\n\nFor analysts, researchers, journalists and public servants who need numbers they can trace back to the source.\n\nLimitations: coverage is strongest for Brazil. Licensed tables (such as the most recent CNPJ snapshots) need your own credential for that provider. Files and some APIs are fetch-only: Evidence explains how to download them rather than querying them. Queries on Evidence-held credentials are capped per query, session and month. Catalog descriptions are partly AI-assisted and checked against the data where possible; verify results that matter.",
+        "shortDescription": "The world's data for business",
+        "longDescription": "Evidence brings the world's data to your business. It is a curated catalog of official public and licensed data, deepest for Brazil: companies (the Receita Federal CNPJ registry of every company and establishment, sanctioned companies, federal debtors), health (the CNES registry of health establishments and professionals; DATASUS births, deaths, hospital admissions and notifiable diseases), education (INEP school census, IDEB, ENEM), the economy (IBGE GDP and prices, Banco Central, IPEA), jobs (RAIS, CAGED), public spending, elections (TSE) and the tables published by Base dos Dados. Beyond Brazil it holds the United States (Census ACS by county and place, building permits, public schools, colleges), other countries (German elections by municipality, Chile's 2024 census, crime in Mexico and New South Wales, French weather series) and world datasets (UN population estimates and projections, bilateral trade between all countries since 1962, OECD public finance, COVID-19, weather stations).\n\nAsk a question in plain language and ChatGPT can:\n- find the tables that answer it, in Portuguese or English;\n- read what each table means: what one row is, every column's unit and how it aggregates, codes and their labels, coverage, freshness and known caveats;\n- plan how to combine tables (for example establishments by economic activity with municipal GDP, through the IBGE municipality code);\n- estimate a query's cost, run one read-only SQL query at the source, and return a preview with CSV and Parquet downloads.\n\nFor teams that size a market, find suppliers or customers, plan where to open, or report numbers they can trace back to the source: analysts, researchers, journalists and public servants.\n\nLimitations: coverage is strongest for Brazil. Licensed tables (such as the most recent CNPJ snapshots) need your own credential for that provider. Files and some APIs are fetch-only: Evidence explains how to download them rather than querying them. Queries on Evidence-held credentials are capped per query, session and month. Catalog descriptions are partly AI-assisted and checked against the data where possible; verify results that matter.",
         "developerName": "Evidence",
         "category": "Data & Analytics",
         "capabilities": [
-          "Search a catalog of Brazilian datasets, companies included",
+          "Search official data on companies, health, jobs, the economy and more",
           "Explain tables, columns, units and codes",
           "Plan joins between tables",
           "Estimate and run read-only SQL queries",
@@ -39,8 +39,8 @@
         "privacyPolicyURL": "https://evidence.so/privacy",
         "termsOfServiceURL": "https://evidence.so/terms",
         "defaultPrompt": [
-          "What was the infant mortality rate in each Brazilian state capital in 2022?",
-          "Which datasets have dengue cases by municipality, and since when?",
+          "List every dental clinic in Campinas with its phone and tax ID",
+          "How many formal jobs did each municipality in Santa Catarina add in 2024?",
           "What is the median household income in each county of Ohio?"
         ],
         "brandColor": "#1A1915",
@@ -102,7 +102,7 @@
         "commerce_description": "Evidence doesn't sell anything in ChatGPT. Queries on Evidence-held credentials draw on the organisation's existing budget, managed outside ChatGPT."
       },
       "publication": {
-        "release_notes": "First release: search, describe, explore and join Brazilian public datasets, estimate and run read-only SQL queries, download results."
+        "release_notes": "First release: search, describe and join official public data from Brazil, the United States and world sources, estimate and run read-only SQL queries, download results."
       }
     }
   }

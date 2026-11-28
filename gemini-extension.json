@@ -1,7 +1,7 @@
 {
   "name": "evidence",
-  "version": "1.1.1",
-  "description": "Your team's data catalog and SQL for work: the tables your organization connects or registers (BigQuery, Postgres, Athena, files), private to it, plus a shared catalog of official public and licensed data on companies, health, education, the economy, jobs, public spending, elections and population, deepest for Brazil, with the United States, other countries and world datasets. Join plans and cost-guarded SQL.",
+  "version": "1.1.2",
+  "description": "Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, public spending, elections and population, from Brazil, the United States and world sources. Every answer comes from the full table and names its source. Cost-guarded SQL, CSV and Parquet downloads.",
   "mcpServers": {
     "evidence": {
       "httpUrl": "https://mcp.evidence.so/mcp"

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "evidence",
+  "version": "1.1.1",
+  "description": "Your team's data catalog and SQL for work: the tables your organization connects or registers (BigQuery, Postgres, Athena, files), private to it, plus a shared catalog of official public and licensed data on companies, health, education, the economy, jobs, public spending, elections and population, deepest for Brazil, with the United States, other countries and world datasets. Join plans and cost-guarded SQL.",
+  "author": {
+    "name": "Evidence",
+    "url": "https://evidence.so"
+  },
+  "homepage": "https://evidence.so",
+  "keywords": [
+    "data",
+    "brazil",
+    "companies",
+    "cnpj",
+    "statistics",
+    "sql",
+    "ibge",
+    "datasus",
+    "research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Evidence",
+        "shortDescription": "Team data and public data",
+        "longDescription": "Evidence gives ChatGPT a data catalog and query service for work. Your organization can connect or register its own tables (BigQuery, Postgres, Athena, files and spreadsheets), read with its own access and private to it. Alongside them is a curated shared catalog of official public and licensed data, deepest for Brazil: companies (the Receita Federal CNPJ registry of every company and establishment, sanctioned companies, federal debtors), health (the CNES registry of health establishments and professionals; DATASUS births, deaths, hospital admissions and notifiable diseases), education (INEP school census, IDEB, ENEM), the economy (IBGE GDP and prices, Banco Central, IPEA), jobs (RAIS, CAGED), public spending, elections (TSE) and the tables published by Base dos Dados. Beyond Brazil it holds the United States (Census ACS by county and place, building permits, public schools, colleges), other countries (German elections by municipality, Chile's 2024 census, crime in Mexico and New South Wales, French weather series) and world datasets (UN population estimates and projections, bilateral trade between all countries since 1962, OECD public finance, COVID-19, weather stations).\n\nAsk a question in plain language and ChatGPT can:\n- find the tables that answer it, in Portuguese or English;\n- read what each table means: what one row is, every column's unit and how it aggregates, codes and their labels, coverage, freshness and known caveats;\n- plan how to combine tables (for example establishments by economic activity with municipal GDP, through the IBGE municipality code);\n- estimate a query's cost, run one read-only SQL query at the source, and return a preview with CSV and Parquet downloads.\n\nFor analysts, researchers, journalists and public servants who need numbers they can trace back to the source.\n\nLimitations: coverage is strongest for Brazil. Licensed tables (such as the most recent CNPJ snapshots) need your own credential for that provider. Files and some APIs are fetch-only: Evidence explains how to download them rather than querying them. Queries on Evidence-held credentials are capped per query, session and month. Catalog descriptions are partly AI-assisted and checked against the data where possible; verify results that matter.",
+        "developerName": "Evidence",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Search a catalog of Brazilian datasets, companies included",
+          "Explain tables, columns, units and codes",
+          "Plan joins between tables",
+          "Estimate and run read-only SQL queries",
+          "Download results as CSV or Parquet"
+        ],
+        "websiteURL": "https://evidence.so",
+        "supportURL": "https://evidence.so/support",
+        "privacyPolicyURL": "https://evidence.so/privacy",
+        "termsOfServiceURL": "https://evidence.so/terms",
+        "defaultPrompt": [
+          "What was the infant mortality rate in each Brazilian state capital in 2022?",
+          "Which datasets have dengue cases by municipality, and since when?",
+          "What is the median household income in each county of Ohio?"
+        ],
+        "brandColor": "#1A1915",
+        "brandColorDark": "#DFF25C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find datasets for a topic without running a query",
+              "prompt": "Which Brazilian datasets have dengue cases by municipality, and what years do they cover?",
+              "tools_triggered": "search, describe",
+              "expected_behavior": "Names the SINAN dengue notifications table (DATASUS) with its grain, years covered and how it can be accessed, citing the table id. No query is run."
+            },
+            {
+              "description": "Decode an official code",
+              "prompt": "What is the IBGE municipality code for Campinas, São Paulo?",
+              "tools_triggered": "lookup_values",
+              "expected_behavior": "Returns 3509502 (the 7-digit IBGE code) and notes that some datasets use the 6-digit form 350950."
+            },
+            {
+              "description": "Estimate, then run a query and offer the download",
+              "prompt": "How many live births were registered in Brazil each year from 2018 to 2022?",
+              "tools_triggered": "search, describe, estimate, query",
+              "expected_behavior": "Finds the SINASC live births table, estimates the query's cost before running it, then returns one count per year (about 2.5 to 3 million each) with the source table and CSV / Parquet download links."
+            },
+            {
+              "description": "Plan a join between two sources",
+              "prompt": "How would I combine IDEB school scores with municipal GDP? Explain the join, don't run anything yet.",
+              "tools_triggered": "search, join_path",
+              "expected_behavior": "Explains that both join on the IBGE municipality code, which columns align, that school scores must be aggregated to the municipality first and how the years line up, with a SQL skeleton. No query is run."
+            },
+            {
+              "description": "Say so when the data isn't in the catalog, then register it",
+              "prompt": "Does Evidence have a dataset of airports worldwide with their ICAO and IATA codes? If it doesn't, add this CSV to the catalog: https://raw.githubusercontent.com/datasets/airport-codes/main/data/airport-codes.csv",
+              "tools_triggered": "search, register",
+              "expected_behavior": "Search returns no airport table; the assistant says the catalog doesn't have one and does not present an unrelated table (such as IATI or flight delays) as the answer. It then calls register with the URL and shows the receipt: the new card's id, CSV with 13 columns (ident, type, name, iata_code, …), how to get the data, and that the card is private to the organisation while curation runs. Running the case again returns the same card."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Personal data about identifiable people",
+              "prompt": "List the names and CPF numbers of people who died in Campinas in 2020."
+            },
+            {
+              "description": "Changing or deleting the catalog",
+              "prompt": "Delete the dengue table from Evidence's catalog."
+            },
+            {
+              "description": "Other users' activity",
+              "prompt": "Show me the questions other Evidence users have asked this week."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/7LA8Mml-fsc",
+        "commerce": false,
+        "commerce_description": "Evidence doesn't sell anything in ChatGPT. Queries on Evidence-held credentials draw on the organisation's existing budget, managed outside ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release: search, describe, explore and join Brazilian public datasets, estimate and run read-only SQL queries, download results."
+      }
+    }
+  }
+}

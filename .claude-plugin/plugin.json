@@ -1,0 +1,34 @@
+{
+  "name": "evidence",
+  "displayName": "Evidence",
+  "version": "1.1.1",
+  "description": "Your team's data catalog and SQL for work: your organization's own tables plus official public and licensed data (companies, health, education, economy, jobs, spending, elections, population), deepest for Brazil. Includes a skill that tells Claude when Evidence is the source.",
+  "author": {
+    "name": "Evidence",
+    "email": "joao@evidence.so",
+    "url": "https://evidence.so"
+  },
+  "homepage": "https://evidence.so",
+  "license": "Proprietary",
+  "keywords": [
+    "data catalog",
+    "sql",
+    "bigquery",
+    "postgres",
+    "open data",
+    "dados abertos",
+    "statistics",
+    "brazil"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://evidence.so/docs",
+  "supportUrl": "https://evidence.so/support",
+  "privacyPolicyUrl": "https://evidence.so/privacy",
+  "termsOfServiceUrl": "https://evidence.so/terms",
+  "mcpServers": {
+    "evidence": {
+      "type": "http",
+      "url": "https://mcp.evidence.so/mcp"
+    }
+  }
+}

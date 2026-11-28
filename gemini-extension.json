@@ -1,0 +1,11 @@
+{
+  "name": "evidence",
+  "version": "1.1.1",
+  "description": "Your team's data catalog and SQL for work: the tables your organization connects or registers (BigQuery, Postgres, Athena, files), private to it, plus a shared catalog of official public and licensed data on companies, health, education, the economy, jobs, public spending, elections and population, deepest for Brazil, with the United States, other countries and world datasets. Join plans and cost-guarded SQL.",
+  "mcpServers": {
+    "evidence": {
+      "httpUrl": "https://mcp.evidence.so/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

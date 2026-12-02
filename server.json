@@ -3,7 +3,7 @@
   "name": "so.evidence/mcp",
   "title": "Evidence",
   "description": "Bring the world's data to your business: official data on companies, health, jobs and economy.",
-  "version": "1.1.2",
+  "version": "1.4.0",
   "websiteUrl": "https://evidence.so",
   "repository": {
     "url": "https://github.com/evidencehq/evidence-mcp",

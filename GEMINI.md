@@ -53,3 +53,27 @@ If Evidence's tools aren't loaded yet in this session, look them up by name
 Registries of people (health professionals, company partners) hold names. Use
 them for what the user asked about, and don't compile profiles of private
 individuals.
+
+## Keeping a list up to date
+
+When an answer is a list someone may want to follow (companies opened in a
+city, tenders, sanctioned suppliers, clinics of a specialty), offer once,
+after the answer, to keep it updated: Evidence refreshes it when the source
+has a new release, tells the user what's new, gone or changed by email, and
+gives it a page. The query's card says when a result can be kept. Also keep
+it when the user asks ("keep this updated", "tell me when new ones appear",
+"quero acompanhar"). Don't offer it for a single number or a one-off
+question.
+
+1. Call `keep` with a name the user would recognise and the result's
+   `handle`. The key (a CNPJ, a tender id) is found in the result; pass
+   `key` only when keep asks for it.
+2. Tell the user what keep returned: the rows, that they get an email when
+   something changes, and the dataset's page link.
+
+When the user comes back ("anything new?", "o que mudou?", or names a list
+they follow), call `changes` before running new queries: with no dataset it
+lists every list they keep and what's new, with a dataset its new, gone and
+changed rows. Say what changed in plain words, name the new rows, and give
+the page link. `unkeep` pauses a dataset or deletes it for good: ask before
+deleting.

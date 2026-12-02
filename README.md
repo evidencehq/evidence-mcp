@@ -46,6 +46,6 @@ Try: "List every dental clinic in Campinas with its phone and tax ID" · "How ma
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extensions |
 | `glama.json` | Glama |
 
-Version 1.1.2. These files are generated from Evidence's main repository on each release; open an issue here for listing problems.
+Version 1.4.0. These files are generated from Evidence's main repository on each release; open an issue here for listing problems.
 
 Licensed under the Apache License 2.0 (the files in this repository; the Evidence service has its own [terms](https://evidence.so/terms)).

@@ -1,6 +1,6 @@
 {
   "name": "evidence",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, public spending, elections and population, from Brazil, the United States and world sources. Every answer comes from the full table and names its source. Cost-guarded SQL, CSV and Parquet downloads.",
   "mcpServers": {
     "evidence": {

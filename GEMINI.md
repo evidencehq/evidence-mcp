@@ -41,8 +41,11 @@ user's documents, notes and mail (their own connectors).
    monthly registry before counting), the SQL name and dialect.
 3. `lookup_values` turns names into codes and back (a municipality's or a
    county's code, an activity or occupation code).
-4. `join_path` when the answer spans tables (a registry and municipal GDP;
-   any table and population for rates).
+4. `explore` then `join_path` when the answer spans tables: `explore(id)` on
+   a key (a CNPJ's establishment, a municipality) lists what joins to it,
+   door by door (its company, postal code, municipality, activity), and what
+   a search finds beside the map; `join_path` plans the join (a registry and
+   municipal GDP; any table and population for rates).
 5. `estimate`, then `query`. Queries are billed to the organization's budget;
    results come with signed CSV and Parquet links.
 6. In the answer, name the table and its reference date.

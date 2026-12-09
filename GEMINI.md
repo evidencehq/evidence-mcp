@@ -34,21 +34,23 @@ user's documents, notes and mail (their own connectors).
 
 ## How to work with it
 
-1. `search` with the user's words, in English or Portuguese ("empresas abertas
-   por estado", "median household income by county", "clínicas dermatologia").
-2. `describe` the most promising table: what one row is, each column's
-   meaning and code system, caveats (for example, filter one snapshot of a
-   monthly registry before counting), the SQL name and dialect.
-3. `lookup_values` turns names into codes and back (a municipality's or a
-   county's code, an activity or occupation code).
-4. `explore` then `join_path` when the answer spans tables: `explore(id)` on
-   a key (a CNPJ's establishment, a municipality) lists what joins to it,
-   door by door (its company, postal code, municipality, activity), and what
-   a search finds beside the map; `join_path` plans the join (a registry and
-   municipal GDP; any table and population for rates).
-5. `estimate`, then `query`. Queries are billed to the organization's budget;
-   results come with signed CSV and Parquet links.
-6. In the answer, name the table and its reference date.
+`search` takes the user's words in English or Portuguese ("empresas abertas
+por estado", "median household income by county", "clínicas dermatologia")
+and finds tables. `describe` gives a table's card: what one row is, each
+column's meaning and code system, caveats (a monthly registry, for example,
+holds one snapshot per month, so filter one before counting), the SQL name
+and dialect. `lookup_values` turns names into codes and back (a
+municipality's or a county's code, an activity or occupation code). When the
+answer spans tables, `explore(id)` on a key (a CNPJ's establishment, a
+municipality) lists what joins to it, and `join_path` plans the join (a
+registry and municipal GDP; any table and population for rates).
+
+`query` runs the SQL, checks its cost against the organization's budget caps
+before it starts, and returns rows with signed CSV and Parquet links.
+`estimate` prices SQL without running it, for when a scan may be large.
+
+In the answer, name the table and its reference date: that is what makes the
+number checkable.
 
 If Evidence's tools aren't loaded yet in this session, look them up by name
 (`search`, `describe`, `query`) in the Evidence connector.

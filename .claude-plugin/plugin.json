@@ -1,7 +1,7 @@
 {
   "name": "evidence",
   "displayName": "Evidence",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, spending, elections and population, deepest for Brazil. Includes a skill that tells Claude when Evidence is the source.",
   "author": {
     "name": "Evidence",

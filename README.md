@@ -1,7 +1,5 @@
 # Evidence MCP server
 
-![Evidence](assets/logo.png)
-
 Bring the world's data to your business: official records and statistics on companies, health, education, the economy, jobs, public spending, elections and population, from Brazil, the United States and world sources. Every answer comes from the full table and names its source. Cost-guarded SQL, CSV and Parquet downloads.
 
 **Server URL:** `https://mcp.evidence.so/mcp` (Streamable HTTP). Sign in with Google (OAuth) or an
@@ -81,7 +79,7 @@ establishments.
 | File | Read by |
 |---|---|
 | `server.json` | The [Official MCP Registry](https://registry.modelcontextprotocol.io) (`so.evidence/mcp`) and the directories that copy it |
-| `plugin.json`, `mcp.json` and the logo | Agent plugin directories (ChatGPT package, Cursor) |
+| `plugin.json`, `mcp.json` | Agent plugin directories (ChatGPT package, Cursor) |
 | `.cursor-plugin/plugin.json` | Cursor |
 | `.claude-plugin/plugin.json`, `skills/evidence-data/` | Claude plugins: the skill says when Evidence is the right source |
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extensions |

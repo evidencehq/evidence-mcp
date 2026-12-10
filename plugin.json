@@ -45,8 +45,8 @@
         ],
         "brandColor": "#1A1915",
         "brandColorDark": "#DFF25C",
-        "composerIcon": "./assets/logo.png",
-        "logo": "./assets/logo.png"
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png"
       },
       "review": {
         "test_cases": {

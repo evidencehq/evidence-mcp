@@ -21,11 +21,8 @@
     "statistics",
     "brazil"
   ],
-  "icon": "./assets/logo.png",
-  "documentationUrl": "https://evidence.so/docs",
-  "supportUrl": "https://evidence.so/support",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://evidence.so/privacy",
-  "termsOfServiceUrl": "https://evidence.so/terms",
   "mcpServers": {
     "evidence": {
       "type": "http",

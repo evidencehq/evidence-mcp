@@ -17,7 +17,7 @@ server itself is hosted at `https://mcp.evidence.so/mcp`; its code is not here.
 | Client | How |
 |---|---|
 | Claude (claude.ai, Desktop, Cowork) | Settings → Connectors → Add custom connector → `https://mcp.evidence.so/mcp` |
-| Claude Code | `claude mcp add --transport http evidence https://mcp.evidence.so/mcp`, or install this repo as a plugin |
+| Claude Code | `/plugin install evidence@claude-community` (after `/plugin marketplace add anthropics/claude-plugins-community`), or `claude mcp add --transport http evidence https://mcp.evidence.so/mcp` |
 | ChatGPT | Settings → Apps → search "Evidence" once it is published; in developer mode, add `https://mcp.evidence.so/mcp` |
 | Cursor | Install this repo as a plugin, or add `https://mcp.evidence.so/mcp` under MCP servers |
 | Gemini CLI | `gemini extensions install https://github.com/evidencehq/evidence-mcp` |
@@ -34,6 +34,47 @@ Full setup for each client: [evidence.so/setup.md](https://evidence.so/setup.md)
 - Download results as CSV or Parquet
 
 Try: "List every dental clinic in Campinas with its phone and tax ID" · "How many formal jobs did each municipality in Santa Catarina add in 2024?" · "What is the median household income in each county of Ohio?"
+
+## What the plugin runs and sends
+
+The Claude plugin holds two things: the connection to the remote MCP server at
+`https://mcp.evidence.so/mcp`, and one skill (`skills/evidence-data/SKILL.md`), plain text that tells
+Claude when Evidence is the right source. It has no hooks, scripts, commands or
+local programs, and installs no packages.
+
+When Claude calls an Evidence tool, the tool's arguments go to `https://mcp.evidence.so/mcp` over
+HTTPS: your search terms, table names, SQL you or Claude wrote, and values you
+ask it to look up. Nothing else from your machine or conversation is sent.
+Evidence runs read-only queries on the source's engine (Google BigQuery, AWS
+Athena or its own databases) and returns tables, previews and download links.
+Sign-in uses Google (OAuth) or an Evidence API key. Each tool call is logged
+with its arguments to bill, enforce limits and improve the catalog, and kept
+until you ask for deletion. Evidence doesn't sell personal data. The full list
+of processors and retention is in the [privacy policy](https://evidence.so/privacy).
+
+## People in the data: sources, legal basis and removal
+
+Some tables name people in a business role and the contact channels their
+company registered: partners and legal representatives of Brazilian companies,
+and the phone numbers and e-mail addresses registered for companies and health
+establishments.
+
+- **Where it comes from:** only official registers that the Brazilian
+  government publishes as open data: the Receita Federal's CNPJ register of
+  companies, establishments and partners (with CPF numbers already masked by
+  the Receita), the Ministry of Health's CNES register of health
+  establishments, the CGU's sanctions registers (CEIS and CNEP) and ANTT's
+  register of road carriers (RNTRC). Evidence republishes these records as
+  published and does not add data about people from other sources.
+- **Legal basis:** Brazil's data protection law (LGPD, Lei 13.709/2018),
+  art. 7 §3 and §4 (personal data made publicly accessible by the government,
+  used for purposes compatible with its publication: identifying companies,
+  who runs them and how to reach them) and art. 7 IX (legitimate interest).
+- **Removal:** a person listed in these tables can ask to be removed from
+  Evidence's results, or to see, correct or delete their data, by e-mail to
+  contato@evidence.so with their name and the company's CNPJ. Evidence answers
+  within 15 days. Removal from Evidence doesn't change the government's own
+  register, which the person can correct with the Receita Federal.
 
 ## Files
 

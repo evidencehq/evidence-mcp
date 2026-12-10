@@ -9,7 +9,8 @@
     "url": "https://evidence.so"
   },
   "homepage": "https://evidence.so",
-  "license": "Proprietary",
+  "repository": "https://github.com/evidencehq/evidence-mcp",
+  "license": "Apache-2.0",
   "keywords": [
     "data catalog",
     "sql",
